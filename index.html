@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnings Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    padding:20px;
+}
+
+.search-box{
+    width:100%;
+    margin-bottom:25px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:16px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+}
+
+.card{
+    width:260px;
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+}
+
+.card h3{
+    margin-top:12px;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="search-box">
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search earnings..."
+        onkeyup="searchCards()">
+</div>
+
+<div class="cards">
+
+    <div class="card" onclick="openPage()">
+        <img src="sweat-logo.png" alt="Sweat Logo">
+        <h3>Sweat Earnings</h3>
+    </div>
+
+</div>
+
+<script>
+
+function openPage(){
+    window.location.href="sweat-page.html";
+}
+
+function searchCards(){
+    
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let card = document.querySelector(".card");
+    let text = card.innerText.toLowerCase();
+
+    if(text.includes(input)){
+        card.style.display="block";
+    }else{
+        card.style.display="none";
+    }
+}
+
+</script>
+
+</body>
+</html>
