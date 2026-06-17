@@ -40,7 +40,7 @@ body{
     color:#222;
 }
 
-/* Search Box */
+/* Search */
 
 .search-box{
     width:100%;
@@ -57,7 +57,7 @@ body{
     box-shadow:0 3px 10px rgba(0,0,0,0.15);
 }
 
-/* Cards */
+/* Card */
 
 .cards{
     display:flex;
@@ -90,38 +90,54 @@ body{
     color:#333;
 }
 
+/* Not found */
+
+#notFound{
+    display:none;
+    text-align:center;
+    margin-top:30px;
+    font-size:18px;
+    color:red;
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- Logo + Title -->
+<!-- Header -->
 
 <div class="header">
     <img src="logo.png" alt="Logo">
     <h1>Day by Day Earnings</h1>
 </div>
 
-<!-- Search -->
+<!-- Search Box -->
 
 <div class="search-box">
     <input
-        type="text"
-        id="searchInput"
-        placeholder="Search earnings..."
-        onkeyup="searchCards()">
+    type="text"
+    id="searchInput"
+    placeholder="Search for Sweatcoin..."
+    onkeyup="searchCards()">
 </div>
 
-<!-- Cards -->
+<!-- Card -->
 
 <div class="cards">
 
-    <div class="card" onclick="openPage()">
-        <img src="sweat-logo.png" alt="Sweat Logo">
-        <h3>Sweat Earnings</h3>
-    </div>
+<div class="card" id="sweatCard" onclick="openPage()">
+    <img src="sweat-logo.png" alt="Sweat Logo">
+    <h3>Sweat Earnings</h3>
+</div>
 
 </div>
+
+<!-- Not Found -->
+
+<p id="notFound">
+No results found
+</p>
 
 <script>
 
@@ -131,22 +147,29 @@ function openPage(){
 
 function searchCards(){
 
-    let input =
-    document.getElementById("searchInput")
-    .value.toLowerCase();
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
 
-    let card =
-    document.querySelector(".card");
+let card =
+document.getElementById("sweatCard");
 
-    let text =
-    card.innerText.toLowerCase();
+let notFound =
+document.getElementById("notFound");
 
-    if(text.includes(input)){
-        card.style.display="block";
-    }
-    else{
-        card.style.display="none";
-    }
+if(
+input.includes("sweat") ||
+input.includes("sweatcoin") ||
+input==""
+){
+card.style.display="block";
+notFound.style.display="none";
+}
+else{
+card.style.display="none";
+notFound.style.display="block";
+}
+
 }
 
 </script>
