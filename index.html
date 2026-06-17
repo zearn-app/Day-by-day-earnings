@@ -43,7 +43,6 @@ body{
 /* Search */
 
 .search-box{
-    width:100%;
     margin-bottom:25px;
 }
 
@@ -57,7 +56,7 @@ body{
     box-shadow:0 3px 10px rgba(0,0,0,0.15);
 }
 
-/* Card */
+/* Cards */
 
 .cards{
     display:flex;
@@ -90,12 +89,12 @@ body{
     color:#333;
 }
 
-/* Not found */
+/* Not Found */
 
 #notFound{
     display:none;
     text-align:center;
-    margin-top:30px;
+    margin-top:25px;
     font-size:18px;
     color:red;
 }
@@ -112,32 +111,30 @@ body{
     <h1>Day by Day Earnings</h1>
 </div>
 
-<!-- Search Box -->
+<!-- Search -->
 
 <div class="search-box">
     <input
-    type="text"
-    id="searchInput"
-    placeholder="Search for Sweatcoin..."
-    onkeyup="searchCards()">
+        type="text"
+        id="searchInput"
+        placeholder="Search earnings..."
+        onkeyup="searchCards()">
 </div>
 
 <!-- Card -->
 
 <div class="cards">
 
-<div class="card" id="sweatCard" onclick="openPage()">
-    <img src="sweat-logo.png" alt="Sweat Logo">
-    <h3>Sweat Earnings</h3>
-</div>
+    <div class="card" id="sweatCard" onclick="openPage()">
+        <img src="sweat-logo.png" alt="Sweat Logo">
+        <h3>Sweat Earnings</h3>
+    </div>
 
 </div>
 
-<!-- Not Found -->
+<!-- No Result -->
 
-<p id="notFound">
-No results found
-</p>
+<p id="notFound">No results found</p>
 
 <script>
 
@@ -149,7 +146,7 @@ function searchCards(){
 
 let input =
 document.getElementById("searchInput")
-.value.toLowerCase();
+.value.toLowerCase().trim();
 
 let card =
 document.getElementById("sweatCard");
@@ -157,17 +154,25 @@ document.getElementById("sweatCard");
 let notFound =
 document.getElementById("notFound");
 
-if(
-input.includes("sweat") ||
-input.includes("sweatcoin") ||
-input==""
-){
-card.style.display="block";
-notFound.style.display="none";
+/* Search keywords */
+let keywords = [
+"sweat",
+"sweatcoin",
+"swe",
+"sweat earnings"
+];
+
+let found = keywords.some(word =>
+word.includes(input)
+);
+
+if(found || input===""){
+    card.style.display="block";
+    notFound.style.display="none";
 }
 else{
-card.style.display="none";
-notFound.style.display="block";
+    card.style.display="none";
+    notFound.style.display="block";
 }
 
 }
